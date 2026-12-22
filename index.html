@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cza — Notes & Experiments</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js"></script>
 </head>
 <body>
   <div class="container">
-    <!-- Header Berbingkai Tipis + Stempel -->
     <header class="site-header">
       <div class="brand-box">
         <h1>Czareement</h1>
@@ -17,17 +17,19 @@
       <div class="stamp" title="Andra Seto">A·S</div>
     </header>
 
-    <!-- Banner ASCII / Dithered Ridge -->
     <section class="banner">
       <pre class="ascii-ridge" aria-hidden="true">
-                                  ..::::::..::..::..::::::..
-                             ..::####::####::####::####::####::..
-                       ..::::##::##::##::##::##::##::##::##::##::::..
-                  ..::##::##::####::####::####::####::####::####::##::..
-      ..::::.. ..::####::##::##::##::##::##::##::##::##::##::##::##::####::..
- ..::##::::##::####::####::####::####::####::####::####::####::####::####::####::..
-::::##::####::##::##::##::##::##::##::##::##::##::##::##::##::##::##::##::##::####::
-####################################################################################
+    .      ·          *            .                  ·           .            ·          *           .         ·
+         ·      .           .            .-~~-.           ·           .             .            .        ·
+   .   _..-''''-.._     ·         _..--'(      )`--.._         ·           ·            .      *       .
+     .'            `.           .'                     `.                      _        ·            ·
+  ·     .        ·       .        ·        .        ·       .     __..---.__  | \          .     ·
+       ·       .      *       .        ·      .        *     _.-'  ________  `-._\__            ·        .
+  .        .        ·      .      .       ·        .    ---===(___)_________)=======>  ·   .        *
+    .   _..--.._       ·         .     ·       _..--.._       `-.__________.-'   /      .       ·
+      .'        `.   .     _..-.._     .     .'        `.                       '-      ·    .     .
+  ..--'          '--..___.'       `.___..--'            '--..___..---..___..--..___..---..___..--..___..--..
+  ::::..::::..::::..::::..::::..::::..::::..::::..::::..::::..::::..::::..::::..::::..::::..::::..::::..::::
       </pre>
       <div class="banner-meta">
         <span>Log No. 001 · written on Tuesday, December 22, 2026</span>
@@ -39,7 +41,6 @@
       </div>
     </section>
 
-    <!-- Layout 2 Kolom Asimetris -->
     <main class="layout">
       <article class="intro">
         <h2><em>Greetings, traveler.</em></h2>
@@ -57,50 +58,32 @@
         <p class="sidebar-label">HERE</p>
         <ul class="nav-list">
           <li>
-            <a href="posts/uav-electrical.html">
+            <a href="posts/index.html">
               <strong>Posts</strong>
               <span>Long-form technical writing</span>
             </a>
           </li>
           <li>
-            <a href="#">
+            <a href="shards.html">
               <strong>Shards</strong>
               <span>Rough, uncut notes & snippets</span>
             </a>
           </li>
           <li>
-            <a href="#">
+            <a href="now.html">
               <strong>Now</strong>
               <span>Current focus: Yocto, C++, UAVs</span>
             </a>
           </li>
           <li>
-            <a href="#">
+            <a href="projects.html">
               <strong>Projects</strong>
               <span>Hardware & software builds</span>
-            </a>	
+            </a>
           </li>
         </ul>
       </aside>
     </main>
   </div>
-
-  <script>
-    const root = document.documentElement;
-    const buttons = document.querySelectorAll('[data-set-theme]');
-    const saved = localStorage.getItem('blog-theme') || 'auto';
-
-    function applyTheme(mode) {
-      root.setAttribute('data-theme', mode);
-      localStorage.setItem('blog-theme', mode);
-      buttons.forEach(b => b.classList.toggle('active', b.dataset.setTheme === mode));
-    }
-
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
-    });
-
-    applyTheme(saved);
-  </script>
 </body>
 </html>
