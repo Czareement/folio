@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengenalan UAV &amp; Dasar Sistem Electrical — Andra's Bit Bucket</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="../index.html">
+      Andra's Bit Bucket &#9889; <span class="tagline">Catatan Teknis &amp; Belajar</span>
+    </a>
+  </header>
+
+  <main class="page">
+    <div class="post-date">2026-12-21</div>
+
+    <h1>Pengenalan UAV &amp; Dasar Sistem Electrical</h1>
+
+    <div class="figure-box">
+      <!-- Nanti ganti dengan gambar: <img src="../assets/images/uav.jpg" alt="Wiring UAV"> -->
+      <div style="background:#fff; border:1px dashed #aaa; padding:40px 10px; margin-bottom:8px; color:#777;">
+        [Slot Foto / Diagram]
+      </div>
+      Diagram blok dasar sistem electrical pada pesawat Fixed Wing.
+    </div>
+
+    <p>
+      Catatan ini merangkum dasar-dasar apa saja yang menyusun sebuah
+      <em>Unmanned Aerial Vehicle</em> (UAV), khususnya dari sisi sistem
+      <strong>electrical dan avionics</strong>.
+    </p>
+
+    <p>
+      Secara umum, platform UAV terbagi menjadi <em>Fixed Wing</em> (sayap tetap,
+      efisien untuk jarak jauh dan misi <em>mapping</em>), <em>Multirotor</em>
+      (lincah dan bisa <em>hover</em>), serta <em>VTOL</em> (gabungan keduanya).
+    </p>
+
+    <h2>Arsitektur Sistem Electrical</h2>
+    <ul>
+      <li><strong>Power Distribution:</strong> Baterai (LiPo/Li-Ion, misalnya 3S atau 6S), Power Module / PDB, dan BEC (penurun tegangan 5V/12V untuk avionics).</li>
+      <li><strong>Propulsion System:</strong> ESC (<em>Electronic Speed Controller</em>), motor <em>brushless</em>, dan propeler.</li>
+      <li><strong>Flight Controller &amp; Sensor:</strong> Otak pesawat (misalnya Pixhawk / SpeedyBee F405 Wing), IMU, barometer, GPS/kompas, dan <em>airspeed sensor</em>.</li>
+      <li><strong>Komunikasi &amp; Kontrol:</strong> Receiver RC (ExpressLRS), modul telemetri ke Ground Control Station, dan sistem video/FPV.</li>
+      <li><strong>Actuators:</strong> Servo untuk menggerakkan <em>aileron</em>, <em>elevator</em>, dan <em>rudder</em>.</li>
+    </ul>
+
+    <h2>Quick Block Flow</h2>
+    <p>Gambaran singkat aliran daya dan sinyal di dalam wahana:</p>
+
+    <pre>Baterai (3S/6S) -> Power Module -> ESC -> Motor Brushless
+                         |
+                         +-> BEC 5V -> Flight Controller -> Servo / GPS / Receiver</pre>
+
+    <h2>Prinsip Dasar Wiring</h2>
+    <p>
+      Selalu pisahkan jalur kabel arus besar (baterai ke ESC/motor) dari kabel sinyal
+      sensor agar minim gangguan elektromagnetik (<em>noise</em>), dan pastikan konektor
+      terpasang kencang sebelum uji terbang.
+    </p>
+
+    <hr>
+    <div class="nav-buttons">
+      <a href="../index.html" class="btn">&larr; Kembali ke Beranda</a>
+    </div>
+  </main>
+
+</body>
+</html>

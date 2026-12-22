@@ -1,0 +1,225 @@
+/* Tema Warna (Day, Night, dan Auto mengikuti sistem) */
+:root {
+  --bg: #f4f1ea;
+  --text: #1c1b18;
+  --muted: #66635b;
+  --border: #9a9486;
+  --accent: #a62b21;
+  --ridge: #1f4d3a;
+}
+
+:root[data-theme="night"] {
+  --bg: #171614;
+  --text: #eae6dc;
+  --muted: #9e9a8f;
+  --border: #555249;
+  --accent: #d45d50;
+  --ridge: #6ea88c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #171614;
+    --text: #eae6dc;
+    --muted: #9e9a8f;
+    --border: #555249;
+    --accent: #d45d50;
+    --ridge: #6ea88c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+  padding: 2.5rem 1.5rem 4rem;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Header dengan Double Border ala maxdeviant */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.brand-box {
+  border: 1px solid var(--border);
+  outline: 1px solid var(--border);
+  outline-offset: -4px;
+  padding: 0.75rem 1.4rem;
+}
+
+.brand-box h1 {
+  font-size: 1.6rem;
+  font-weight: normal;
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.stamp {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 0.5rem 0.65rem;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+
+/* Banner ASCII Ridge */
+.banner {
+  margin-bottom: 3rem;
+}
+
+.ascii-ridge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  line-height: 1.05;
+  color: var(--ridge);
+  overflow-x: hidden;
+  border-bottom: 2px solid var(--ridge);
+  padding-bottom: 0.25rem;
+  white-space: pre;
+}
+
+.banner-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.theme-switch button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.theme-switch button.active {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Layout 2 Kolom Asimetris */
+.layout {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.intro h2 {
+  font-size: 2.3rem;
+  font-weight: normal;
+  margin-bottom: 1.25rem;
+}
+
+.intro p {
+  font-size: 1.15rem;
+  margin-bottom: 1.5rem;
+  max-width: 52ch;
+}
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+}
+
+.signature a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.mini-seal {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+}
+
+/* Sidebar Navigasi Minimalis */
+.sidebar-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+}
+
+.nav-list strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+.nav-list span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.nav-list a:hover strong {
+  color: var(--accent);
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .intro h2 {
+    font-size: 1.9rem;
+  }
+}

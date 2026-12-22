@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andra Seto — Notes & Experiments</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header Berbingkai Tipis + Stempel -->
+    <header class="site-header">
+      <div class="brand-box">
+        <h1>Andra Seto</h1>
+        <p class="tagline">Tinkerer of UAVs. Learner of systems. Writer of notes.</p>
+      </div>
+      <div class="stamp" title="Andra Seto">A·S</div>
+    </header>
+
+    <!-- Banner ASCII / Dithered Ridge -->
+    <section class="banner">
+      <pre class="ascii-ridge" aria-hidden="true">
+                                  ..::::::..::..::..::::::..
+                             ..::####::####::####::####::####::..
+                       ..::::##::##::##::##::##::##::##::##::##::::..
+                  ..::##::##::####::####::####::####::####::####::##::..
+      ..::::.. ..::####::##::##::##::##::##::##::##::##::##::##::##::####::..
+ ..::##::::##::####::####::####::####::####::####::####::####::####::####::####::..
+::::##::####::##::##::##::##::##::##::##::##::##::##::##::##::##::##::##::##::####::
+####################################################################################
+      </pre>
+      <div class="banner-meta">
+        <span>Log No. 001 · written on Tuesday, December 22, 2026</span>
+        <div class="theme-switch">
+          <button data-set-theme="day">Day</button> ·
+          <button data-set-theme="night">Night</button> ·
+          <button data-set-theme="auto" class="active">Auto</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layout 2 Kolom Asimetris -->
+    <main class="layout">
+      <article class="intro">
+        <h2><em>Greetings, traveler.</em></h2>
+        <p>
+          Selamat datang di sudut kecilku di internet. Tempat ini aku pakai
+          untuk mencatat apa pun yang sedang kupelajari—mulai dari kelistrikan
+          pesawat fixed-wing, eksperimen embedded Linux, sampai catatan teknis
+          sehari-hari yang sayang kalau hanya diam di kepala.
+        </p>
+        <p class="signature">
+          — <a href="mailto:andrasetoa@gmail.com">Andra</a>
+          <span class="mini-seal">空</span>
+        </p>
+      </article>
+
+      <aside class="sidebar">
+        <p class="sidebar-label">HERE</p>
+        <ul class="nav-list">
+          <li>
+            <a href="posts/uav-electrical.html">
+              <strong>Posts</strong>
+              <span>Long-form technical writing</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <strong>Shards</strong>
+              <span>Rough, uncut notes & snippets</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <strong>Now</strong>
+              <span>Current focus: Yocto, C++, UAVs</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <strong>Projects</strong>
+              <span>Hardware & software builds</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('[data-set-theme]');
+    const saved = localStorage.getItem('blog-theme') || 'auto';
+
+    function applyTheme(mode) {
+      root.setAttribute('data-theme', mode);
+      localStorage.setItem('blog-theme', mode);
+      buttons.forEach(b => b.classList.toggle('active', b.dataset.setTheme === mode));
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+    });
+
+    applyTheme(saved);
+  </script>
+</body>
+</html>
